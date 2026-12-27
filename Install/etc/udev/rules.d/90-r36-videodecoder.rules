@@ -1,0 +1,3 @@
+# The video decoder of the RK3326, for /systemr36/drivers
+KERNEL=="vpu_service", GROUP="video", MODE="0660"
+KERNEL=="hevc_service", GROUP="video", MODE="0660"

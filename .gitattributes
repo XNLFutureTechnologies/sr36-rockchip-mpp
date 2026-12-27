@@ -1,0 +1,5 @@
+# Windows changes the line endings when it downloads this, and then the scripts and the patch won't work on the R36 anymore
+* text=auto eol=lf
+*.so.1 binary
+*.exe binary
+*.bat text eol=crlf

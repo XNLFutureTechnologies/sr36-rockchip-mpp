@@ -1,0 +1,63 @@
+====================================================================================================
+SystemR36 its RockChip MPP decoder
+====================================================================================================
+I've made this install as simple as possible.
+
+=====================
+ Manual Automated Installer
+=====================
+ Copy this entire directory and it's contents to the SD-card of your R36, then from a terminal
+ (either physically ON the R36 OR over ssh) run the following two commands ON SystemR36 itself
+ while being in the same directory of these files:
+   1. chmod +x install.sh
+   2. sudo ./install.sh
+
+ This will take care of automatically installing the videodecoder driver, and also of all the owners and
+ permissions. So it doesn't matter if you've copied the files with Linux, Windows or whatever else :)
+ It also makes sure that the user r36 is in the group video, because only that group may use the video chip.
+ You don't need to reboot after it, unless the script says so (in certain cases this might be needed).
+
+=====================
+ Manual Installer
+=====================
+ For those wanting to do this manually, it's as simple as most system patches/installs/upgrades for systemr36
+ The directories in here are the same as on the R36 itself, so everything just needs to go to the same place:
+
+   systemr36/drivers/arm64/librockchip_mpp.so.1    ->  /systemr36/drivers/arm64/
+   systemr36/drivers/armhf/librockchip_mpp.so.1    ->  /systemr36/drivers/armhf/
+   systemr36/licenses/rockchip-mpp.txt             ->  /systemr36/licenses/
+   etc/udev/rules.d/90-r36-videodecoder.rules      ->  /etc/udev/rules.d/
+
+ From a terminal, while being in the same directory as this file:
+   1. sudo cp -r systemr36/. /systemr36/
+   2. sudo cp -r etc/. /etc/
+
+ The SD-card (exFAT) and Windows don't know the owners and permissions of Linux, so always set those yourself:
+   3. sudo chown -R r36:r36 /systemr36/drivers /systemr36/licenses/rockchip-mpp.txt
+   4. sudo chmod -R 755 /systemr36/drivers
+   5. sudo chmod 644 /systemr36/licenses/rockchip-mpp.txt
+   6. sudo chown root:root /etc/udev/rules.d/90-r36-videodecoder.rules
+   7. sudo chmod 644 /etc/udev/rules.d/90-r36-videodecoder.rules
+
+ Only the group video may use the video chip. Our user is normally already in it, but it can't hurt to make sure:
+   8. sudo groupadd -f -r video
+   9. sudo usermod -aG video r36
+  10. sudo reboot
+
+=====================
+ Did it work?
+=====================
+ Run this command: ls -la /dev/vpu_service /systemr36/drivers/*/
+ You should see the group video at /dev/vpu_service, and librockchip_mpp.so.1 in both directories.
+
+
+=====================
+ Fully Automatic Installer/Updater
+=====================
+ And to keep it even simpler, you can also just use Loft and download the sr36-rockchip-mpp package which will install
+ it into SystemR36 and keep it updated IF ever needed.
+
+ NOTE: For normal SystemR36 installations this package IS ALREADY INSTALLED and thus you DO NOT need
+       to do anything for this manually! This manual (and thus the manual installation) is purely intended for those
+       building their own custom(ized) installation of SystemR36!
+

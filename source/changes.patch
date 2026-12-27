@@ -1,0 +1,27 @@
+diff --git a/osal/allocator/allocator_drm.c b/osal/allocator/allocator_drm.c
+index ef8371f..915c3d7 100644
+--- a/osal/allocator/allocator_drm.c
++++ b/osal/allocator/allocator_drm.c
+@@ -58,9 +58,8 @@ typedef struct {
+     RK_U32  flags;
+ } allocator_ctx_drm;
+ 
+-/* use renderD128 first to avoid GKI kernel permission issue */
++/* only card0: renderD128 can crash the kernel of these devices */
+ static const char *dev_drm[] = {
+-    "/dev/dri/renderD128",
+     "/dev/dri/card0",
+ };
+ 
+diff --git a/osal/mpp_runtime.c b/osal/mpp_runtime.c
+index bca906e..6dff31c 100644
+--- a/osal/mpp_runtime.c
++++ b/osal/mpp_runtime.c
+@@ -174,7 +174,6 @@ static void mpp_rt_srv_init()
+     srv->allocator_valid[MPP_BUFFER_TYPE_NORMAL] = 1;
+     srv->allocator_valid[MPP_BUFFER_TYPE_ION] = !access("/dev/ion", F_OK | R_OK | W_OK);
+     srv->allocator_valid[MPP_BUFFER_TYPE_DRM] =
+-        !access("/dev/dri/renderD128", F_OK | R_OK | W_OK) ||
+         !access("/dev/dri/card0", F_OK | R_OK | W_OK);
+     srv->allocator_valid[MPP_BUFFER_TYPE_DMA_HEAP] = !access("/dev/dma_heap", F_OK | R_OK);
+ 
